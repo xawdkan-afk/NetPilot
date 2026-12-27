@@ -2,11 +2,29 @@
 
 # NetPilot
 
-**Automatic WAN failover and recovery in a local Linux networking lab.**
+[![Application checks](https://github.com/xawdkan-afk/NetPilot/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xawdkan-afk/NetPilot/actions/workflows/ci.yml)
+[![Ubuntu 24.04 on WSL 2](https://img.shields.io/badge/WSL_2-Ubuntu_24.04-4F46E5)](docs/INSTALL.md)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)](backend/requirements.lock)
+[![Node.js 24](https://img.shields.io/badge/Node.js-24-24734E)](frontend/package.json)
 
-Two internet connections give you a spare path. What tells the router when to use it? NetPilot tests both paths, moves traffic to a healthy backup when the active path fails, and returns to primary once it has been stable long enough. After setup, the controller handles those decisions automatically.
+**Automatic dual-WAN failover and recovery in a local Linux lab.**
+
+NetPilot tests both connections, switches traffic to a healthy backup when the primary fails, and switches back when the primary stays healthy. You can disconnect a virtual link from the dashboard and verify the change with a client request and packet captures.
 
 [Install](#get-started) · [Try a failover](#watch-traffic-switch) · [View results](#measured-results) · [Architecture](docs/ARCHITECTURE.md) · [API](docs/API.md) · [Contribute](CONTRIBUTING.md)
+
+![NetPilot confirms automatic return to the primary WAN. Both links are healthy and the cyan line shows the active path.](docs/media/wan-failback.webp)
+
+The dashboard recorded a switch to backup at **19:18:21 UTC** and an automatic return to primary at **19:21:24 UTC**. The time between events includes the simulated outage.
+
+<details>
+<summary>See the earlier outage and the switch to backup</summary>
+
+The primary link showed 100% packet loss. The purple line traces the new route through the healthy backup. The client kept the same gateway and service address.
+
+![Dashboard during failover with the primary WAN down, the backup active and the route change in Recent events.](docs/media/wan-failover.webp)
+
+</details>
 
 > **Lab scope** · The experiment runs on one machine using Linux network namespaces and real kernel routes. Faults affect the virtual links inside the lab. Your home internet connections stay outside the experiment.
 
