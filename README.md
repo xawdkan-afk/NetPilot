@@ -6,6 +6,7 @@
 [![Ubuntu 24.04 on WSL 2](https://img.shields.io/badge/WSL_2-Ubuntu_24.04-4F46E5)](docs/INSTALL.md)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)](backend/requirements.lock)
 [![Node.js 24](https://img.shields.io/badge/Node.js-24-24734E)](frontend/package.json)
+[![License MIT](https://img.shields.io/badge/License-MIT-2563EB)](LICENSE)
 
 **Automatic dual-WAN failover and recovery in a local Linux lab.**
 
@@ -113,3 +114,7 @@ A separate trial deliberately refused the first route update. The retry succeede
 | Read the original project overview | [Project guide](PROJECT.md) |
 
 Read the [security guidance](SECURITY.md) before sharing diagnostics or reporting a vulnerability.
+
+## License
+
+NetPilot is available under the [MIT License](LICENSE).
