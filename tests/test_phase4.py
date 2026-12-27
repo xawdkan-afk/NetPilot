@@ -112,6 +112,28 @@ class RecoveryTests(unittest.TestCase):
         self.assertTrue(recovery_ready(self.status, self.switched, self.settings))
 
 
+class ClockTests(unittest.TestCase):
+    def test_clock_steps_cannot_expire_or_revive_a_round(self):
+        frame = fixture()
+        frame["oldest_mono"] = 100
+        frame["config"]["interval"] = 2
+        # The API client starts a collector that clears the session on disconnect.
+        # Give this clock test its own service without a background collector.
+        directory = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        service = Service(directory, 30, directory / "unused.sock")
+        self.addCleanup(service.store.db.close)
+        service.store.ingest(frame)
+        service.session, service.connected = frame["session"], True
+        with patch("backend.api.service.time") as clock:
+            clock.monotonic.return_value = 103.99
+            clock.time.return_value = time.time() + 60
+            self.assertEqual(service.status()["active_route"], "backup")
+            clock.monotonic.return_value = 104
+            clock.time.return_value = time.time()
+            self.assertTrue(service.status()["stale"])
+            self.assertIsNone(service.status()["active_route"])
+
+
 class APITests(unittest.TestCase):
     def setUp(self):
         self.dir = Path(self.enterContext(tempfile.TemporaryDirectory()))
@@ -194,22 +216,6 @@ class APITests(unittest.TestCase):
         for params in ({"limit":201},{"wan":"eth0"},{"cursor":0},{"start":"2020-01-01T00:00:00Z"},
                        {"end":"2020-01-01"},{"end":"0001-01-01T00:00:00Z"}):
             self.assertEqual(c.get("/api/measurements",params=params).status_code,422)
-
-    def test_clock_steps_cannot_expire_or_revive_a_round(self):
-        frame = fixture()
-        frame["oldest_mono"] = 100
-        frame["config"]["interval"] = 2
-        self.store.ingest(frame)
-        service = self.app.state.service
-        service.session, service.connected = frame["session"], True
-        with patch("backend.api.service.time") as clock:
-            clock.monotonic.return_value = 103.99
-            clock.time.return_value = time.time() + 60
-            self.assertEqual(service.status()["active_route"], "backup")
-            clock.monotonic.return_value = 104
-            clock.time.return_value = time.time()
-            self.assertTrue(service.status()["stale"])
-            self.assertIsNone(service.status()["active_route"])
 
     def test_live_history_window_keeps_records_across_a_backward_clock_step(self):
         period = history_period(datetime.now(timezone.utc))

@@ -167,3 +167,9 @@ Local validation covered file contents and metadata, Git objects and ignore rule
 The publication snapshot uses the reviewed 7B source kit. The archive SHA-256 matches `84a2c105c7e5a6d7231b829fce8066dc9a3365ff9cd7508081e1ec33e96cfb23` and all 104 internal file checks passed. The original overview is in [PROJECT.md](../PROJECT.md). Git checkouts use a commit ID for reproduction. The archive manifest applies only to the original kit.
 
 In an isolated Linux workspace, `npm run lint`, `npm test` (33 tests) and `npm run build` passed after a clean dependency install. With the locked Python dependencies, `python -m pytest -q tests` produced 87 passes, 26 passing subtests, two failures and one skip. The workspace lacked the ping and dnsmasq binaries and denied creation of Unix domain sockets. The GitHub workflow includes the required utilities and runs the full suite. No live fault injection or independent WSL installation took place in this check.
+
+## Clock test isolation
+
+The clock boundary test failed on GitHub Actions at a988035. The API test client runs a collector against a missing socket. Its disconnect handler can clear the simulated session before the assertion. Adding a temporary 600 ms delay before status reads reproduced the failure. The test now owns a separate service and temporary database without starting the collector. The original route and freshness assertions remain in place. The delayed check and 100 consecutive normal runs passed locally.
+
+Local Python checks passed 87 tests and 26 subtests. The workspace lacked dnsmasq (one skip) and ping, and denied Unix socket creation. The last two checks were deselected locally. GitHub Actions retains the full test suite.
