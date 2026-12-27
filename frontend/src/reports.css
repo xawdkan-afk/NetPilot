@@ -1,0 +1,349 @@
+.exports,
+.report-title,
+.report-brand,
+.outcomes,
+.report .chart-head,
+.report h2,
+.highlights li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.export {
+  min-height: 38px;
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  background: var(--panel);
+  font-size: 13px;
+  font-weight: 550;
+  border-radius: 8px;
+  color: var(--text);
+}
+.export:hover {
+  border-color: var(--accent);
+}
+.export.print {
+  background: var(--action);
+  color: white;
+}
+.report {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 13px;
+}
+.report .sheet {
+  padding: var(--gutter);
+}
+.report .sheet + .sheet {
+  margin-top: var(--gutter);
+}
+.report-title,
+.report .chart-head {
+  justify-content: space-between;
+}
+.report-title {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+}
+.report-brand {
+  font-size: 18px;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+.report-brand span {
+  font-size: 12px;
+  letter-spacing: 0;
+  color: var(--muted);
+  font-weight: 500;
+}
+.report-brand img {
+  width: 27px;
+}
+.report h2,
+.report h3,
+.report b,
+.report strong {
+  color: var(--text);
+}
+.report h2 {
+  font-size: 17px;
+  margin: 0;
+}
+.report h3 {
+  font-weight: 600;
+  font-size: 15px;
+  margin: 16px 0 6px;
+}
+.report-title h2 {
+  margin-top: 12px;
+  font-size: 22px;
+  letter-spacing: -0.6px;
+}
+.report p {
+  margin: 6px 0;
+}
+.report-period {
+  margin-top: 16px;
+  font-weight: 550;
+  color: var(--accent);
+}
+.totals,
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.totals {
+  margin: 20px 0 10px;
+  background: var(--raised);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+}
+.totals strong {
+  display: block;
+  font-size: 23px;
+  font-weight: 600;
+}
+.comparison {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+}
+.report th,
+.report td {
+  font-size: 13px;
+  padding: 9px 0;
+  width: 30%;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.report th:first-child {
+  width: 40%;
+  text-align: left;
+}
+.report td {
+  color: var(--text);
+}
+.report .primary,
+.report .backup {
+  color: var(--path);
+}
+.coverage {
+  margin-top: 16px;
+  font-size: 12px;
+}
+.outcomes {
+  margin: 18px 0 22px;
+}
+.highlights {
+  padding: 0;
+  margin: 12px 0 0;
+}
+.highlights li {
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+.highlights time {
+  min-width: 195px;
+}
+.highlights span {
+  color: var(--text);
+  font-weight: 520;
+}
+.highlights span:first-letter {
+  text-transform: uppercase;
+}
+.highlights small {
+  margin-left: auto;
+  font-size: 12px;
+}
+.method,
+.chosen {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.report .trace {
+  break-inside: avoid;
+}
+@media screen and (max-width: 900px) {
+  .comparison {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+@media screen and (max-width: 620px) {
+  .totals {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 12px;
+  }
+  .highlights li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px;
+  }
+  .highlights time {
+    grid-column: 1/-1;
+  }
+  .report-title h2 {
+    font-size: 19px;
+  }
+  .exports {
+    gap: 6px;
+  }
+  .export {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .report th,
+  .report td {
+    font-size: 12px;
+  }
+}
+@page {
+  size: A4 portrait;
+  margin: 13mm 14mm;
+}
+@media print {
+  html:has(.report) {
+    color-scheme: light;
+    background: white;
+  }
+  body:has(.report) * {
+    transition: none !important;
+  }
+
+  body:has(.report) {
+    color-scheme: light;
+    --text: #14243b;
+    --panel: white;
+    --bg: white;
+    --muted: #405773;
+    --border: #cfdbe8;
+    --raised: #f2f6fb;
+    --primary: #00738d;
+    --backup: #714bd1;
+    --accent: #3154c3;
+    --bad: #bb3246;
+    --warn: #995200;
+    --ok: #037756;
+    margin: 0;
+    background: white;
+    print-color-adjust: exact;
+  }
+  body:has(.report) :is(header, .heading, .filters, .notice, .tip, .chosen) {
+    display: none !important;
+  }
+  body:has(.report) :is(main.wrap, .single, .reports, .sheet) {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    display: block;
+    border: 0;
+    box-shadow: none;
+  }
+  .report {
+    font-size: 9pt;
+    line-height: 1.35;
+    orphans: 3;
+    widows: 3;
+  }
+  .report :is(h2, h3, .chart-head, .report-title) {
+    break-after: avoid;
+  }
+  .report :is(.totals, .comparison section, tr, .coverage, .method, .highlights li) {
+    break-inside: avoid;
+  }
+  .report .highlights li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+  }
+  .report .highlights time {
+    min-width: 0;
+  }
+  .report .report-period,
+  .report .coverage,
+  .report .outcomes {
+    margin-block: 10px;
+  }
+  .report .sheet + .sheet {
+    break-before: page;
+    margin: 0;
+  }
+  .report .sheet {
+    break-inside: auto;
+  }
+  .report-title {
+    padding-bottom: 10px;
+  }
+  .report-title h2 {
+    font-size: 17px;
+  }
+  .report .totals {
+    margin: 12px 0;
+    padding: 10px;
+  }
+  .report .totals strong {
+    font-size: 18px;
+  }
+  .comparison {
+    gap: 18px;
+  }
+  .report th,
+  .report td,
+  .report .coverage,
+  .report .indicator {
+    font-size: 8.5pt;
+    padding-block: 5px;
+  }
+  .report .indicator {
+    padding: 0;
+  }
+  .highlights li {
+    padding: 5px 0;
+    break-inside: avoid;
+  }
+  .report .trace {
+    margin-top: 8px;
+    padding-top: 0;
+  }
+  .report h3 {
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .report h2 {
+    font-size: 15px;
+  }
+  .report .plot {
+    margin-top: 5px;
+    outline: none;
+  }
+  .report .method {
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+}
+
+@media screen and (max-width: 460px) {
+  .report th:first-child {
+    width: 34%;
+  }
+  .report th,
+  .report td {
+    width: 33%;
+  }
+  .report td .metric small {
+    display: block;
+    margin: 0;
+  }
+  .report td .metric {
+    display: block;
+  }
+  .comparison section {
+    min-width: 0;
+  }
+}

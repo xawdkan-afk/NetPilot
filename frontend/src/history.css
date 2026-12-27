@@ -1,0 +1,395 @@
+.single {
+  display: grid;
+  gap: var(--gutter);
+  grid-template-columns: minmax(0, 1fr);
+}
+.history-body,
+.range,
+.filters,
+.pager,
+.legend5,
+.chart-head,
+.health-key,
+.stats,
+.reading,
+.switches,
+.range form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.history-body,
+.events,
+.range,
+.filters,
+.pager {
+  font-size: 13px;
+  color: var(--muted);
+}
+.history-body {
+  display: block;
+  min-width: 0;
+  padding: var(--gutter);
+}
+.history-body p,
+.events > p {
+  padding: 24px 8px;
+  text-align: center;
+  margin: 0;
+}
+.events .panel-head h2,
+.trace h3,
+.inspect strong,
+.stats .metric,
+.reading .metric {
+  color: var(--text);
+}
+.events .panel-head > span,
+.range > span {
+  font-size: 12px;
+  margin-left: auto;
+}
+.performance .table-wrap + .history-body {
+  border-top: 1px solid var(--border);
+}
+.chart-head,
+.filters {
+  justify-content: space-between;
+}
+.chart-head {
+  font-size: 12px;
+}
+.chart-head + .chart-head {
+  margin-top: 16px;
+}
+.legend5 {
+  gap: 18px;
+}
+.tabs {
+  display: flex;
+  background: var(--raised);
+  padding: 4px;
+  border-radius: 10px;
+}
+.tabs button,
+.pager button,
+.history-body button,
+.events button,
+.range button {
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-weight: 560;
+}
+.tabs [aria-pressed='true'],
+.tabs button:hover,
+.pager button:not(:disabled):hover {
+  color: var(--text);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+.trace h3 {
+  font-size: 14px;
+  margin: 16px 0 0;
+  font-weight: 570;
+}
+.trace + .trace,
+.inspect {
+  margin-top: 20px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.health-key,
+.stats,
+.reading,
+.switches {
+  margin-top: 12px;
+}
+.health-key .indicator {
+  font-size: 12px;
+}
+.plot {
+  position: relative;
+  cursor: crosshair;
+  touch-action: pan-y;
+  outline-offset: 3px;
+}
+.plot:focus-visible,
+.events summary:focus-visible,
+.range input:focus-visible,
+.wrap select:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.plot text {
+  fill: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.plot svg {
+  overflow: visible;
+}
+.tip {
+  position: absolute;
+  top: 0;
+  width: min(224px, 100%);
+  pointer-events: none;
+  border: 1px solid var(--border);
+  background: var(--raised);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 12px;
+  color: var(--text);
+  font-size: 12px;
+}
+.tip div {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+.tip b,
+.stats b,
+.reading b:not(.protocols b) {
+  text-transform: capitalize;
+  font-weight: 560;
+  min-width: 60px;
+}
+.stats,
+.reading {
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.stats .metric {
+  margin-right: 12px;
+}
+.inspect {
+  padding-top: 16px;
+}
+.reading .protocols {
+  margin-left: auto;
+}
+.switches {
+  font-size: 12px;
+  color: var(--warn);
+}
+.range,
+.filters {
+  padding: 16px var(--gutter);
+  border-bottom: 1px solid var(--border);
+}
+.filters {
+  padding: 0 0 16px;
+  border: none;
+}
+.filters .range {
+  padding: 0;
+  border: 0;
+}
+.range label,
+.filters label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+.range input,
+.wrap select,
+.range button,
+.pager button,
+.history-body p button,
+.events p button {
+  font: inherit;
+  color: var(--text);
+  background: var(--raised);
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  border-radius: 8px;
+  max-width: 100%;
+}
+.range button {
+  color: white;
+  background: var(--action);
+}
+.range form {
+  max-width: 100%;
+}
+.events details {
+  border-bottom: 1px solid var(--border);
+}
+.events details:last-child {
+  border-bottom: 0;
+}
+.events summary {
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  gap: 12px;
+  padding: 14px var(--gutter);
+  transition: background 0.18s;
+  list-style: none;
+  color: var(--text);
+  font-weight: 540;
+}
+.events summary:hover,
+.events details[open] > summary {
+  background: var(--raised);
+}
+.events summary span:first-letter {
+  text-transform: uppercase;
+}
+.events summary time {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+  font-weight: 400;
+}
+.events summary svg:last-child {
+  margin-left: auto;
+  width: 16px;
+  color: var(--muted);
+}
+.events details[open] > summary svg:last-child {
+  transform: rotate(90deg);
+}
+.route-event {
+  color: var(--warn);
+}
+.event-detail {
+  padding: 16px var(--gutter);
+  overflow-wrap: anywhere;
+}
+.event-detail pre {
+  white-space: pre-wrap;
+  max-height: 300px;
+  overflow: auto;
+  font-size: 12px;
+}
+.pager {
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+.pager button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+@media (max-width: 600px) {
+  .stats {
+    display: grid;
+    grid-template-columns: 54px auto 1fr;
+    gap: 4px 12px;
+  }
+  .stats b {
+    grid-row: span 3;
+  }
+  .reading .protocols {
+    flex-basis: 100%;
+  }
+  .range > span,
+  .events .panel-head > span {
+    margin-left: 0;
+  }
+  .events .panel-head > span {
+    font-size: 11px;
+  }
+  .range form,
+  .range label,
+  .range input {
+    width: 100%;
+  }
+  .tabs button {
+    padding: 7px 9px;
+  }
+  .legend5 {
+    gap: 12px;
+  }
+}
+
+.plot {
+  border-radius: 6px;
+  margin-top: 10px;
+}
+.plot:focus-visible {
+  outline-offset: 5px;
+  outline: 2px solid var(--accent);
+}
+.plot text {
+  font-size: 12px;
+  font-weight: 500;
+}
+.plot .marker-label {
+  fill: var(--warn);
+  font-weight: 650;
+}
+.legend5 .backup {
+  height: 0;
+  border-top: 2px dashed var(--backup);
+  background: none;
+  width: 22px;
+}
+.event-detail dl {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.event-detail dl div {
+  display: grid;
+  grid-template-columns: minmax(94px, 28%) 1fr;
+  gap: 12px;
+}
+.event-detail dd {
+  margin: 0;
+  color: var(--text);
+}
+.events .technical summary {
+  color: var(--accent);
+  background: none;
+  padding: 12px 0 0;
+}
+.events .technical summary::before {
+  content: '+';
+}
+.events .technical[open] summary::before {
+  content: '−';
+}
+.event-detail .technical {
+  border: none;
+}
+.pager button:disabled {
+  opacity: 1;
+  color: var(--muted);
+  border: 1px dashed var(--border);
+  background: transparent;
+  cursor: not-allowed;
+}
+.archive {
+  min-width: 0;
+}
+
+.events .decision-group > summary b {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--panel);
+  color: var(--muted);
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+.events .decision-group > summary small {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.events .decision-group > summary time {
+  display: inline;
+}
+.events .occurrences {
+  margin-left: var(--gutter);
+  border-left: 2px solid var(--border);
+  max-height: 48vh;
+  overflow: auto;
+}

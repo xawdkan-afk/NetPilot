@@ -1,0 +1,406 @@
+.lab-toggle,
+.controls button,
+.controls input:not([type='checkbox'], [type='range']) {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-width: 0;
+  padding: 8px 12px;
+  background: var(--raised);
+  font: inherit;
+  color: var(--text);
+}
+.lab-toggle,
+.controls button {
+  font-weight: 550;
+  font-size: 13px;
+  min-height: 38px;
+}
+.lab-toggle[aria-expanded='true'],
+.controls .save {
+  background: var(--action);
+  color: white;
+}
+.controls button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.controls button:enabled:hover,
+.lab-toggle:hover {
+  border-color: var(--accent);
+}
+.controls input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.lab-workspace,
+.policy-grid,
+.wan-choices,
+.adjust {
+  display: grid;
+  gap: var(--gutter);
+  grid-template-columns: minmax(0, 1fr) 390px;
+  align-items: start;
+}
+.lab-workspace .topology {
+  min-width: 0;
+}
+.controls {
+  font-size: 13px;
+  min-width: 0;
+}
+.controls .panel-head > span {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+.access,
+.lab-controls,
+.policy > form,
+.controls > p {
+  padding: 16px var(--gutter);
+}
+.access {
+  background: color-mix(in srgb, var(--raised) 45%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+.access form,
+.access > div:first-child,
+.access span,
+.buttons,
+.check,
+.setting,
+.revision {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.access > div:first-child,
+.revision,
+.setting {
+  justify-content: space-between;
+}
+.access input {
+  flex: 1;
+}
+.access .feedback,
+.controls p,
+.controls small,
+.revision {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.feedback:not(:empty) {
+  margin-top: 8px;
+}
+.controls [role='alert'],
+.controls .danger {
+  color: var(--bad);
+}
+.wan-choices {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.wan-choices button {
+  display: grid;
+  text-align: left;
+  gap: 4px;
+  padding: 10px 8px;
+}
+.wan-choices button[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+.controls small {
+  display: block;
+  font-size: 12px;
+  font-weight: 450;
+}
+.controls fieldset {
+  margin: 16px 0 0;
+  border: none;
+  padding: 0;
+  min-width: 0;
+}
+.controls legend,
+.controls h3 {
+  padding: 0;
+  font-weight: 600;
+  font-size: 14px;
+  margin: 0;
+}
+.adjust {
+  margin-top: 10px;
+  align-items: center;
+  grid-template-columns: 80px 1fr 72px;
+  gap: 4px 8px;
+}
+.adjust input {
+  accent-color: var(--action);
+  width: 100%;
+  margin: 0;
+}
+.controls .adjust input[type='number'] {
+  padding: 6px;
+}
+.controls .adjust button,
+.controls .reset {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  min-height: 28px;
+  font-size: 12px;
+  padding: 0;
+}
+.adjust button {
+  grid-column: 2/-1;
+  justify-self: end;
+}
+.buttons,
+.revision {
+  flex-wrap: wrap;
+}
+.lab-controls .buttons {
+  margin-top: 10px;
+}
+.lab-controls .buttons button {
+  padding-inline: 9px;
+}
+.lab-controls h3 {
+  margin-top: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+.lab-controls code {
+  display: inline;
+}
+.controls .check {
+  margin: 12px 0 0;
+  cursor: pointer;
+}
+.controls input[type='checkbox'] {
+  accent-color: var(--action);
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin: 0;
+}
+.policy .access form {
+  max-width: 460px;
+}
+.policy-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 8px 0 24px;
+}
+.policy-grid fieldset {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.policy-grid legend {
+  padding: 0 8px;
+  font-size: 16px;
+}
+.setting {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-weight: 540;
+}
+.setting input {
+  width: 100px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.revision strong {
+  color: var(--warn);
+}
+@media (min-width: 1230px) {
+  .lab-workspace .topology:not(:has(dialog[open])) .summary > div {
+    gap: 6px;
+  }
+  .lab-workspace .summary > div svg {
+    display: none;
+  }
+  .lab-workspace .topology > .progress {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 1229px) {
+  .lab-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lab-controls {
+    max-width: 720px;
+    margin: auto;
+  }
+}
+@media (max-width: 820px) {
+  .policy-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .heading:has(.lab-toggle) {
+    flex-wrap: wrap;
+  }
+  .heading:has(.lab-toggle) .actions span {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  .heading:has(.lab-toggle) .actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .controls .panel-head > span {
+    display: none;
+  }
+  .wan-choices button {
+    font-size: 12px;
+  }
+  .policy-grid fieldset {
+    padding: 8px;
+  }
+  .setting input {
+    width: 78px;
+  }
+  .controls .access {
+    padding-inline: 12px;
+  }
+  .lab-controls .buttons button {
+    flex: 1;
+  }
+  .lab-controls .buttons button:first-child {
+    flex: 1.6;
+  }
+  .adjust {
+    grid-template-columns: 70px 1fr 64px;
+  }
+}
+
+.controls button:disabled,
+.controls input:disabled,
+.controls select:disabled {
+  opacity: 1;
+  color: var(--muted);
+  -webkit-text-fill-color: var(--muted);
+  cursor: not-allowed;
+}
+.controls button.save:disabled {
+  background: var(--raised);
+  border-style: dashed;
+}
+.controls input[type='range']:disabled {
+  opacity: 0.65;
+}
+.controls .check {
+  gap: 10px;
+  min-height: 36px;
+}
+.controls .check input[role='switch'] {
+  appearance: none;
+  border: 1px solid var(--wire);
+  background: var(--raised);
+  width: 38px;
+  height: 22px;
+  border-radius: 16px;
+  padding: 3px;
+  cursor: pointer;
+}
+.check input[role='switch']:before {
+  content: '';
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform 0.18s;
+}
+.controls .check input:checked {
+  background: var(--action);
+  border-color: var(--action);
+}
+.check input[role='switch']:checked:before {
+  transform: translateX(16px);
+  background: white;
+}
+.check input[role='switch']:disabled {
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+.check b:before {
+  content: 'OFF';
+  color: var(--muted);
+}
+.check input:checked ~ b:before {
+  content: 'ON';
+  color: var(--ok);
+}
+.check b {
+  font-size: 12px;
+  margin-left: auto;
+}
+.preset {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+.controls .preset select {
+  flex: 1;
+  min-width: 0;
+  padding: 8px;
+}
+.simulation {
+  scroll-margin: 12px;
+}
+.simulation:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (max-width: 620px) {
+  .policy .check {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+  }
+  .simulation .check {
+    flex-wrap: wrap;
+  }
+
+  .controls button,
+  .lab-controls .adjust button,
+  .lab-controls .reset {
+    min-height: 44px;
+  }
+  .preset {
+    display: grid;
+    gap: 4px;
+  }
+  .controls .preset select {
+    width: 100%;
+  }
+  .adjust input[type='range'] {
+    height: 36px;
+  }
+  .controls .buttons button {
+    min-width: fit-content;
+  }
+}
+
+@media (min-width: 1100px) {
+  .stage .simulation {
+    --gutter: 16px;
+  }
+  .stage .simulation .panel-head {
+    height: 44px;
+  }
+  .stage .simulation :is(.lab-controls, .access) {
+    padding-block: 10px;
+  }
+  .stage .simulation :is(.wan-choices button, .adjust input[type='number']) {
+    padding-block: 5px;
+  }
+  .stage .simulation :is(.adjust, .preset, .check, h3, fieldset, .buttons) {
+    margin-top: 6px;
+  }
+  .stage .simulation p {
+    margin-block: 6px;
+  }
+}

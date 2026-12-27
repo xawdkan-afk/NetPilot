@@ -1,0 +1,12 @@
+#!/bin/bash
+set -eu
+cd -- "$(dirname -- "$0")"
+if (( EUID == 0 )); then
+    echo "Run NetPilot from an ordinary Ubuntu account without sudo." >&2
+    exit 1
+fi
+if [[ ! -x .venv/bin/python ]]; then
+    echo "Missing .venv. Follow docs/INSTALL.md first." >&2
+    exit 1
+fi
+exec .venv/bin/python -I lab/demo.py "$@"

@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a reproducible problem in the lab, controller or dashboard.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "For sensitive issues, follow SECURITY.md. Keep tokens, personal paths, raw logs and packet captures private."
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options: [Installation, Laboratory, Controller, API, Dashboard, Reports, Documentation]
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Platform and revision
+      placeholder: "Ubuntu version, WSL version, short commit ID"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: Include the starting route and policy if relevant. Use an isolated test case.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What did you expect and what happened?
+      description: Include sanitized observations and whether shutdown completed.
+    validations:
+      required: true
